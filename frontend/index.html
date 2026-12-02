@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0058f8">
+    <title>SpendLog</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="256x256" href="assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Baloo+2:wght@700;800&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- Top bar: logo and "Add expense" button -->
+<header class="site-header">
+    <a class="brand" href="/">
+        <img class="logo" src="assets/images/logo.png" alt="SpendLog" width="150" height="94">
+        <svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/>
+        </svg>
+        <svg class="sparkle small" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/>
+        </svg>
+    </a>
+    <button type="button" class="btn btn-primary add-btn" id="openAdd">+ <span>Add expense</span></button>
+</header>
+
+<main class="page">
+
+    <!-- Green / red message after saving or deleting (filled by script.js) -->
+    <div class="alert success" id="flash" hidden></div>
+
+    <!-- Date range filter. Leave both dates empty to see all dates. -->
+    <section class="panel">
+        <div class="panel-head">
+            <h2>Date <mark>range</mark></h2>
+            <span class="range-pill" id="rangeLabel">All dates</span>
+        </div>
+        <form class="filter-form" id="filterForm">
+            <label>Start date
+                <input type="date" id="startDate" data-empty="Date" data-clearable="1">
+            </label>
+            <label>End date
+                <input type="date" id="endDate" data-empty="Date" data-clearable="1">
+            </label>
+            <button class="btn btn-primary" type="submit">Apply</button>
+            <button class="btn btn-dash" type="button" id="clearFilter">Clear</button>
+        </form>
+    </section>
+
+    <!-- Summary cards (numbers filled by script.js) -->
+    <section class="stats-grid">
+        <article class="stat-card lime">
+            <em class="tag">Total</em>
+            <span>Total spent</span>
+            <strong id="statTotal">₱0.00</strong>
+        </article>
+        <article class="stat-card blue">
+            <em class="tag lime">Records</em>
+            <span>Expenses</span>
+            <strong id="statCount">0</strong>
+        </article>
+        <article class="stat-card">
+            <em class="tag white">Groups</em>
+            <span>Categories</span>
+            <strong id="statGroups">0</strong>
+        </article>
+    </section>
+
+    <!-- This month's insights (filled by insights.js, hidden until loaded) -->
+    <section id="insightsSection" hidden>
+        <h2 class="section-title"><mark>Insights</mark></h2>
+        <div class="insight-box" id="insightsGrid"></div>
+    </section>
+
+    <!-- Reports: each table body below is filled by script.js -->
+    <section>
+        <h2 class="section-title"><mark>Reports</mark></h2>
+        <div class="reports-grid">
+
+            <article class="panel tint-lime">
+                <em class="tag">Category report</em>
+                <h3>Spent per category</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th class="num">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoryReport"></tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel tint-blue">
+                <em class="tag lime">Daily report</em>
+                <h3>Spent per day</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th class="num">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dailyReport"></tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel">
+                <em class="tag white">Monthly report</em>
+                <h3>Spent per month</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th class="num">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="monthlyReport"></tbody>
+                    </table>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Expense table with search, category filter and 5 rows per page -->
+    <section>
+        <h2 class="section-title">Expense <mark>table</mark></h2>
+        <div class="panel">
+
+            <div class="table-tools">
+                <label>Search
+                    <input type="search" id="search" placeholder="Search description">
+                </label>
+                <label>Category
+                    <select id="categoryFilter" data-title="Category">
+                        <option value="">All categories</option>
+                    </select>
+                </label>
+                <span class="shown" id="shown">0 expenses</span>
+            </div>
+
+            <div class="empty-state" id="emptyState" hidden>
+                <p>
+                    <b>No expenses in this range.</b><br>
+                    Record one and it will show up here and in the reports.
+                </p>
+                <button type="button" class="btn btn-primary" id="emptyAdd">Add your first expense</button>
+            </div>
+
+            <div class="table-wrap" id="tableWrap">
+                <table class="expenses-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th class="num">Amount</th>
+                            <th class="act">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expenseBody"></tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="pagination" hidden></div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- Pop-up: add or edit an expense (expenseId 0 = new expense) -->
+<dialog id="expenseModal">
+    <form id="expenseForm" class="modal-form">
+        <div class="modal-head">
+            <div>
+                <h2><span id="modalVerb">Add</span> <mark>expense</mark></h2>
+                <p id="modalSub">Record what you spent.</p>
+            </div>
+            <button type="button" class="icon-btn close-modal">&times;</button>
+        </div>
+
+        <div class="alert error" id="modalError" hidden></div>
+
+        <input type="hidden" id="expenseId" value="0">
+
+        <label>Description
+            <input type="text" id="description" maxlength="180" placeholder="e.g. Lunch" required>
+        </label>
+
+        <label>Category
+            <select id="category" data-title="Category"></select>
+        </label>
+
+        <label id="newCategoryBox" hidden>New category name
+            <input type="text" id="newCategory" maxlength="80" placeholder="e.g. Pets" autocomplete="off">
+        </label>
+
+        <label>Amount
+            <span class="money">
+                <i>₱</i>
+                <input type="number" id="amount" min="0.01" step="0.01"
+                       inputmode="decimal" placeholder="0.00" required>
+            </span>
+        </label>
+
+        <label>Date
+            <input type="date" id="expenseDate" data-empty="Pick a date">
+        </label>
+
+        <div class="modal-actions">
+            <button type="button" class="btn btn-dash close-modal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveButton">Save expense</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- Pop-up: confirm before deleting an expense -->
+<dialog id="deleteModal" class="confirm">
+    <form id="deleteForm" class="modal-form">
+        <input type="hidden" id="deleteId" value="0">
+
+        <div class="modal-head">
+            <div>
+                <h2>Delete <mark>expense</mark>?</h2>
+                <p id="deleteText">This cannot be undone.</p>
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn btn-dash close-modal">Cancel</button>
+            <button type="submit" class="btn btn-danger" id="deleteButton">Delete</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- Pop-up list used by the custom dropdowns (see pickers.js) -->
+<dialog id="optionModal" class="sheet">
+    <div class="sheet-head">
+        <h2 id="optionTitle">Choose</h2>
+        <button type="button" class="icon-btn close-picker">&times;</button>
+    </div>
+    <div class="option-list" id="optionList"></div>
+</dialog>
+
+<!-- Pop-up calendar used by the custom date pickers (see pickers.js) -->
+<dialog id="calendarModal" class="sheet">
+    <div class="calendar">
+        <div class="cal-head">
+            <button type="button" class="icon-btn" id="calPrev" aria-label="Previous month">&lsaquo;</button>
+            <strong id="calTitle"></strong>
+            <button type="button" class="icon-btn" id="calNext" aria-label="Next month">&rsaquo;</button>
+        </div>
+        <div class="cal-week">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-actions">
+            <button type="button" class="btn btn-dash btn-sm" id="calClear">Clear</button>
+            <button type="button" class="btn btn-primary btn-sm" id="calToday">Today</button>
+            <button type="button" class="btn btn-dash btn-sm close-picker">Close</button>
+        </div>
+    </div>
+</dialog>
+
+<!-- Scripts: keep this order, each one uses the ones above it -->
+<script src="assets/js/api.js"></script>
+<script src="assets/js/format.js"></script>
+<script src="assets/js/pickers.js"></script>
+<script src="assets/js/insights.js"></script>
+<script src="assets/js/script.js"></script>
+</body>
+</html>

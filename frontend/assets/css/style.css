@@ -1,0 +1,1053 @@
+/* ------------------------------------------------------------
+   Colors
+   Change a color here and it updates everywhere through var(--name).
+   ------------------------------------------------------------ */
+
+:root {
+    --bg: #f5f7fb;
+    --card: #fff;
+    --ink: #0d0f14;
+    --line: #0d0f14;
+    --muted: #6b7385;
+    --blue: #0058f8;
+    --blue-d: #0046c9;
+    --lime: #d4f828;
+    --lime-soft: #f2fcc2;
+    --blue-soft: #e4edff;
+    --soft: #f0f3fa;
+    --red: #c62828;
+}
+
+/* ------------------------------------------------------------
+   Base
+   Page-wide defaults: box sizing, hidden elements, body background, headings.
+   ------------------------------------------------------------ */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(ellipse 240px 70px at 12% 12%, rgba(255, 255, 255, 0.95), transparent 70%),
+        radial-gradient(ellipse 320px 90px at 84% 8%, rgba(255, 255, 255, 0.9), transparent 70%),
+        radial-gradient(ellipse 280px 80px at 68% 46%, rgba(255, 255, 255, 0.65), transparent 70%),
+        radial-gradient(ellipse 240px 70px at 8% 72%, rgba(255, 255, 255, 0.6), transparent 70%),
+        linear-gradient(#8ecbff, #cfeaff 45%, #eaf6ff);
+    background-attachment: fixed;
+    color: var(--ink);
+    font: 14px/1.55 'DM Sans', sans-serif;
+}
+
+h2 {
+    font: 800 24px 'Baloo 2', sans-serif;
+    margin: 0;
+    line-height: 1.2;
+}
+
+h3 {
+    font: 700 18px 'Baloo 2', sans-serif;
+    margin: 8px 0;
+}
+
+mark {
+    background: linear-gradient(transparent 55%, var(--lime) 55% 92%, transparent 92%);
+    color: inherit;
+    padding: 0 3px;
+}
+
+/* ------------------------------------------------------------
+   Header
+   Top bar with the logo and the "Add expense" button.
+   ------------------------------------------------------------ */
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 1100px;
+    width: calc(100% - 28px);
+    margin: 14px auto 0;
+    padding: 8px 16px 8px 14px;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 26px;
+    box-shadow: 4px 4px 0 #a9c9ff;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 0;
+}
+
+.sparkle {
+    width: 22px;
+    height: 22px;
+    fill: #fff;
+    stroke: var(--line);
+    stroke-width: 1.5;
+}
+
+.sparkle.small {
+    width: 14px;
+    height: 14px;
+    align-self: flex-start;
+    margin-top: 10px;
+    fill: var(--lime);
+}
+
+.logo {
+    display: block;
+    height: 84px;
+    width: auto;
+    max-width: 100%;
+}
+
+/* ------------------------------------------------------------
+   Page layout
+   Main content column and the white bordered panels used for every block.
+   ------------------------------------------------------------ */
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 26px 14px 70px;
+    display: grid;
+    gap: 28px;
+}
+
+.panel {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 24px;
+    padding: 22px;
+    min-width: 0;
+    box-shadow: 4px 4px 0 #a9c9ff;
+}
+
+.tint-lime {
+    background: var(--lime-soft);
+}
+
+.tint-blue {
+    background: var(--blue-soft);
+}
+
+.section-title {
+    margin: 0 0 14px;
+}
+
+.section-title::after {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-left: 8px;
+    vertical-align: 2px;
+    background: var(--lime);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+/* ------------------------------------------------------------
+   Panel heading and tags
+   Date range title, range pill and the small label tags.
+   ------------------------------------------------------------ */
+
+.panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.range-pill {
+    background: var(--lime);
+    border: 2px solid var(--line);
+    border-radius: 99px;
+    padding: 3px 14px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.tag {
+    display: inline-block;
+    font: 700 11px 'DM Sans', sans-serif;
+    font-style: normal;
+    background: var(--blue);
+    color: #fff;
+    border: 2px solid var(--line);
+    border-radius: 99px;
+    padding: 1px 12px;
+}
+
+.tag.lime {
+    background: var(--lime);
+    color: var(--ink);
+}
+
+.tag.white {
+    background: #fff;
+    color: var(--ink);
+}
+
+/* ------------------------------------------------------------
+   Form fields
+   Labels, text inputs and the filter form row.
+   ------------------------------------------------------------ */
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 0;
+}
+
+input,
+select {
+    height: 48px;
+    width: 100%;
+    min-width: 0;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    padding: 0 14px;
+    font: 600 14px 'DM Sans', sans-serif;
+    color: var(--ink);
+    outline: none;
+}
+
+input::placeholder {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+input:focus,
+select:focus {
+    background-color: var(--blue-soft);
+    border-color: var(--blue);
+}
+
+.filter-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto auto;
+    gap: 14px;
+    align-items: end;
+}
+
+/* ------------------------------------------------------------
+   Buttons
+   Use .btn with .btn-primary, .btn-dash or .btn-del. Add .btn-sm for small ones.
+   ------------------------------------------------------------ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 24px;
+    border: 2px solid var(--line);
+    border-radius: 99px;
+    background: transparent;
+    color: var(--ink);
+    font: 700 14px 'DM Sans', sans-serif;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: linear-gradient(#4d8bff, var(--blue));
+    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(#3f7fff, var(--blue-d));
+}
+
+.btn-dash {
+    border-style: dashed;
+}
+
+.btn-dash:hover {
+    background: var(--soft);
+}
+
+.btn-sm {
+    height: 34px;
+    padding: 0 16px;
+    font-size: 13px;
+}
+
+.btn-danger,
+.btn-del {
+    background: #fff;
+    color: var(--red);
+    border-color: var(--red);
+}
+
+.btn-danger:hover,
+.btn-del:hover {
+    background: var(--red);
+    color: #fff;
+}
+
+.add-btn {
+    padding: 0 20px;
+}
+
+/* ------------------------------------------------------------
+   Summary cards
+   The three cards: total spent, expense count and categories.
+   ------------------------------------------------------------ */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.stat-card {
+    display: grid;
+    gap: 2px;
+    align-content: center;
+    min-height: 128px;
+    padding: 18px 22px;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 24px;
+    box-shadow: 4px 4px 0 #a9c9ff;
+}
+
+.stat-card.lime {
+    background: var(--lime-soft);
+}
+
+.stat-card.blue {
+    background: var(--blue-soft);
+}
+
+.stat-card .tag {
+    justify-self: start;
+    margin-bottom: 4px;
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.stat-card strong {
+    font: 800 32px/1.1 'Baloo 2', sans-serif;
+}
+
+/* ------------------------------------------------------------
+   Tables and reports
+   Shared table styles. Add .scrolls to a .table-wrap to make it scroll.
+   ------------------------------------------------------------ */
+
+.reports-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 13px 12px;
+    text-align: left;
+    vertical-align: middle;
+    line-height: 1.35;
+}
+
+th {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 2px solid var(--line);
+}
+
+td {
+    border-bottom: 1.5px dashed rgba(13, 15, 20, 0.2);
+    overflow-wrap: anywhere;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+th.num,
+td.num {
+    text-align: right;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.table-wrap.scrolls {
+    overflow-y: auto;
+}
+
+.table-wrap.scrolls th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #fff;
+    border-bottom: 0;
+    box-shadow: 0 2px 0 var(--line);
+}
+
+.tint-lime .table-wrap.scrolls th {
+    background: var(--lime-soft);
+}
+
+.tint-blue .table-wrap.scrolls th {
+    background: var(--blue-soft);
+}
+
+.expenses-table {
+    table-layout: fixed;
+}
+
+.expenses-table th:nth-child(1) {
+    width: 14%;
+}
+
+.expenses-table th:nth-child(2) {
+    width: 26%;
+}
+
+.expenses-table th:nth-child(3) {
+    width: 19%;
+}
+
+.expenses-table th:nth-child(4) {
+    width: 16%;
+}
+
+.expenses-table th:nth-child(5) {
+    width: 25%;
+}
+
+.expenses-table th.act,
+.expenses-table td.act {
+    text-align: right;
+}
+
+.row-actions {
+    display: inline-flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.muted {
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.category-tag {
+    display: inline-block;
+    white-space: nowrap;
+    background: var(--lime);
+    border: 2px solid var(--line);
+    border-radius: 99px;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.empty-cell {
+    text-align: center;
+    color: var(--muted);
+    padding: 26px 12px;
+}
+
+/* ------------------------------------------------------------
+   Expense table extras
+   Search row above the table and the empty state shown when no data.
+   ------------------------------------------------------------ */
+
+.table-tools {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+    margin-bottom: 14px;
+}
+
+.shown {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    padding: 34px 10px;
+    color: var(--muted);
+}
+
+.empty-state p {
+    margin: 0;
+}
+
+.empty-state b {
+    color: var(--ink);
+    font: 800 20px 'Baloo 2', sans-serif;
+}
+
+/* ------------------------------------------------------------
+   Alerts
+   Green success and red error messages.
+   ------------------------------------------------------------ */
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-weight: 700;
+    border: 2px solid var(--line);
+}
+
+.alert.success {
+    background: var(--lime-soft);
+}
+
+.alert.error {
+    background: #ffe3e3;
+}
+
+/* ------------------------------------------------------------
+   Custom pickers
+   Buttons that replace native dropdowns and date inputs (see pickers.js).
+   ------------------------------------------------------------ */
+
+.native-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.picker-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    height: 48px;
+    padding: 0 12px 0 14px;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--ink);
+    font: 600 14px 'DM Sans', sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+
+.picker-btn:hover {
+    background: var(--lime-soft);
+}
+
+.picker-btn.empty {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.picker-btn::after {
+    content: '';
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    background-color: var(--lime);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 14px;
+    background-image: url("../images/chevron.svg");
+}
+
+.picker-btn.date::after {
+    background-image: url("../images/calendar.svg");
+}
+
+/* ------------------------------------------------------------
+   Option sheet
+   Pop-up list used by the custom dropdown.
+   ------------------------------------------------------------ */
+
+.sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 22px 8px;
+}
+
+.option-list {
+    display: grid;
+    gap: 8px;
+    max-height: 60dvh;
+    overflow-y: auto;
+    padding: 8px 18px 22px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    color: var(--ink);
+    font: 600 15px 'DM Sans', sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: var(--lime-soft);
+}
+
+.option i {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+}
+
+.option.selected {
+    background: var(--lime-soft);
+}
+
+.option.selected i {
+    background: var(--blue);
+    box-shadow: inset 0 0 0 4px #fff;
+}
+
+/* ------------------------------------------------------------
+   Calendar
+   Pop-up calendar used by the custom date picker.
+   ------------------------------------------------------------ */
+
+.calendar {
+    display: grid;
+    gap: 14px;
+    padding: 22px;
+}
+
+.cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.cal-head strong {
+    font: 800 20px 'Baloo 2', sans-serif;
+}
+
+.cal-week,
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    text-align: center;
+}
+
+.cal-week span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.day {
+    height: 42px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    font: 600 14px 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+
+.day:hover {
+    background: var(--lime-soft);
+}
+
+.day.today {
+    border-color: var(--line);
+}
+
+.day.selected {
+    background: var(--blue);
+    border-color: var(--line);
+    color: #fff;
+}
+
+.cal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.cal-actions .btn {
+    flex: 1;
+}
+
+/* ------------------------------------------------------------
+   Pagination
+   Page buttons under the expense table.
+   ------------------------------------------------------------ */
+
+.pagination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 2px dashed rgba(13, 15, 20, 0.2);
+}
+
+.page-info {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.page-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.page-btn {
+    min-width: 40px;
+    height: 40px;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    font: 700 14px 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+
+.page-btn:hover:not(:disabled):not(.active) {
+    background: var(--lime-soft);
+}
+
+.page-btn.active {
+    background: var(--blue);
+    color: #fff;
+}
+
+.page-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* ------------------------------------------------------------
+   Insights
+   Monthly insights box: top category, average per day, biggest expense.
+   ------------------------------------------------------------ */
+
+.insight-box {
+    padding: 6px 22px;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 24px;
+    box-shadow: 4px 4px 0 #a9c9ff;
+}
+
+.insight-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.insight-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 2px dashed rgba(13, 15, 20, 0.2);
+}
+
+.insight-list li:last-child {
+    border-bottom: 0;
+}
+
+.insight-list span {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.insight-list b {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------
+   Modals
+   Add/edit form, delete confirmation and the shared modal parts.
+   ------------------------------------------------------------ */
+
+dialog {
+    box-shadow: 5px 5px 0 #a9c9ff;
+    width: min(480px, calc(100% - 28px));
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 2px solid var(--line);
+    border-radius: 28px;
+    background: var(--card);
+    color: var(--ink);
+}
+
+dialog::backdrop {
+    background: rgba(13, 15, 20, 0.45);
+}
+
+dialog.confirm {
+    width: min(400px, calc(100% - 28px));
+}
+
+.modal-form {
+    display: grid;
+    gap: 12px;
+    padding: 18px 24px 20px;
+}
+
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.modal-head p {
+    margin: 2px 0 0;
+    color: var(--muted);
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.icon-btn:hover {
+    background: var(--lime);
+}
+
+.money {
+    display: flex;
+    align-items: stretch;
+    height: 48px;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.money:focus-within {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+}
+
+.money i {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    background: var(--lime);
+    border-right: 2px solid var(--line);
+    font: 800 16px 'DM Sans', sans-serif;
+    font-style: normal;
+}
+
+.money input {
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 12px;
+    margin-top: 2px;
+}
+
+dialog.confirm .modal-actions {
+    grid-template-columns: 1fr 1fr;
+}
+
+/* ------------------------------------------------------------
+   Responsive
+   Tablet and phone adjustments.
+   ------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+    .reports-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .table-tools {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .shown {
+        grid-column: 1 / -1;
+        height: auto;
+    }
+
+    input,
+    select {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .insight-box {
+        padding: 4px 16px;
+    }
+
+    .logo {
+        height: 64px;
+    }
+
+    .add-btn span {
+        display: none;
+    }
+
+    .add-btn {
+        width: 48px;
+        padding: 0;
+        font-size: 22px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .filter-form,
+    .table-tools {
+        grid-template-columns: 1fr;
+    }
+
+    .expenses-table,
+    .expenses-table tbody,
+    .expenses-table tr,
+    .expenses-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .expenses-table thead {
+        display: none;
+    }
+
+    .expenses-table tbody tr {
+        border: 2px solid var(--line);
+        border-radius: 20px;
+        padding: 10px 16px;
+        margin-bottom: 12px;
+    }
+
+    .expenses-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        border: 0;
+        padding: 6px 0;
+        text-align: right;
+    }
+
+    .expenses-table td::before {
+        content: attr(data-label);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: left;
+    }
+
+    .expenses-table td.act::before {
+        display: none;
+    }
+
+    .row-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+
+    .btn-sm {
+        height: 44px;
+    }
+
+    dialog,
+    dialog.confirm {
+        width: 100%;
+        max-width: none;
+        max-height: 92dvh;
+        margin: auto 0 0;
+        border-radius: 28px 28px 0 0;
+        border-bottom: 0;
+    }
+}
